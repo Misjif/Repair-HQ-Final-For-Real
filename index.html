@@ -798,9 +798,23 @@ let filter="all";
 let catFilter=null;
 let openSet=new Set();
 
+/* two rooms used to be saved under another label: read it off what is already saved, so old ticks and boxes stay put */
+const LIL=["little","littlestor"];let LILR=null;
+function learnRooms(){
+  if(!LILR){LILR=[];PACK.forEach(z=>z.rooms.forEach(r=>{const i=LIL.indexOf(r.id);if(i>=0)LILR[i]=r;}));}
+  const known=new Set(LIL),n={},tomb=state.tomb=state.tomb||{},pk=state.pk||{},boxes=state.boxes||{};PACK.forEach(z=>z.rooms.forEach(r=>known.add(r.id)));
+  const look=id=>{if(!id||known.has(id))return;const b=id.replace(/stor$/,"");n[b]=(n[b]||0)+1;};
+  Object.keys(pk).forEach(k=>look(k.split(":")[0]));Object.keys(tomb).forEach(k=>{if(k.indexOf("pk:")===0)look(k.split(":")[1]);});Object.values(boxes).forEach(b=>look(b&&b.r));
+  const base=Object.keys(n).sort((x,y)=>n[y]-n[x])[0];if(base){LILR[0].id=base;LILR[1].id=base+"stor";}
+  if(LILR[0].id===LIL[0])return;
+  const now=new Date().toISOString();
+  LIL.forEach((from,i)=>{const to=LILR[i].id;Object.keys(pk).forEach(k=>{if(k.indexOf(from+":")!==0)return;const t=to+k.slice(from.length);if(!pk[t]||pk[k]>pk[t])pk[t]=pk[k];delete pk[k];tomb["pk:"+k]=now;});
+    Object.values(boxes).forEach(b=>{if(b&&b.r===from){b.r=to;b.mod=now;}});});
+}
 async function load(){
   const raw=await kv.get(KEY); if(raw){ try{ state=JSON.parse(raw); }catch(e){} }
   state.done=state.done||{};state.up=state.up||{};state.tab="pack";state.bn=state.bn??"";state.seen=state.seen||{};state.pk=state.pk||{};state.boxes=state.boxes||{};state.tomb=state.tomb||{};state.bnMod=state.bnMod||"";if(!state.install)state.install=new Date().toISOString();
+  learnRooms();
   await loadSync();
   migratePhotos();
   render();
@@ -1219,7 +1233,7 @@ const PACK=[
   ["Handbags: stuff, then bag individually","Stuff with paper to keep shape, cotton dust bag or pillowcase over each."]]}
 ]},
 {z:"Upstairs",icon:"⬆️",color:"var(--sky)",rooms:[
- {id:atob("YXJ0aHVy"),n:"Little One's Room",icon:"🧸",sup:["Small boxes","Ziplocs","Bubble wrap","Crib hardware bag","Diaper caddy"],items:[
+ {id:"little",n:"Little One's Room",icon:"🧸",sup:["Small boxes","Ziplocs","Bubble wrap","Crib hardware bag","Diaper caddy"],items:[
   ["Pack the little one's room LAST and unpack it FIRST","A familiar room at the new house is the single best thing for a small kid's sleep and everyone's sanity. Keep it functional as long as possible, then rebuild it before you touch a single other box."],
   ["Set aside a 72-hour baby bag, not a box","Diapers, wipes, formula/food, bottles, 3 outfit changes, meds, thermometer, favorite comfort item, sound machine. Rides in the car with you."],
   ["The lovey/comfort item NEVER gets packed","Attach it to your person. It goes in no box, no bag that gets loaded. This is a hill worth dying on."],
@@ -1227,7 +1241,7 @@ const PACK=[
   ["Keep the sound machine and night light with you","Reproducing the sleep environment on night one is worth more than any other unpacking you could do."],
   ["Sort toys into keep / donate / pack while he can't see","Toy triage in front of a small human is a losing battle. Donate outgrown items now — moving them costs money and space."],
   ["Label boxes by what's inside AND what age it's for","'LITTLE ONE - next size up' beats 'Little one misc' when you're looking for pants at 7am."]]},
- {id:atob("YXJ0aHVyc3Rvcg=="),n:"Little One's Storage",icon:"📦",sup:["Clear bins","Vacuum bags","Label maker or big Sharpie","Ziplocs"],items:[
+ {id:"littlestor",n:"Little One's Storage",icon:"📦",sup:["Clear bins","Vacuum bags","Label maker or big Sharpie","Ziplocs"],items:[
   ["Sort by SIZE, then label the size on the outside","Baby gear ages out fast. Bins labeled '18-24mo' and '2T' save you from opening six bins looking for the next size up."],
   ["Vacuum-bag outgrown clothing you're keeping","Compresses enormously and protects from damp basement air at the new house."],
   ["Be honest about what's actually getting used again","Outgrown gear multiplies. If another kid isn't a certain plan, donating now is cheaper than moving and storing it."],
@@ -1920,6 +1934,7 @@ async function syncNow(){
     if(localStr!==mergedStr){
       state.done=merged.done;state.up=merged.up;state.pk=merged.pk;
       state.boxes=merged.boxes;state.bn=merged.bn;state.bnMod=merged.bnMod;state.tomb=merged.tomb;
+      learnRooms();
       applyingRemote=true;await kv.set(KEY,JSON.stringify(state));applyingRemote=false;
       const sy=window.scrollY;render();window.scrollTo(0,sy);
     }

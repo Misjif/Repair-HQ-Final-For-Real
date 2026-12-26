@@ -7,7 +7,7 @@ You only do steps 1-4 once. Step 5 happens on both phones.
 **1. Make a free project**
 
 Go to **console.firebase.google.com** and sign in with a Google account.
-Tap **Create a project** → name it `blackmoor` → turn OFF Google Analytics → Create.
+Tap **Create a project** → name it anything you like → turn OFF Google Analytics → Create.
 
 **2. Make the database**
 
@@ -35,14 +35,14 @@ reachable by someone who knows your exact room code, and short/guessable codes a
 **4. Copy the address**
 
 Tap the **Data** tab. Copy the web address at the top. It looks like:
-`https://blackmoor-default-rtdb.firebaseio.com`
-Text it to yourself and to your wife.
+`https://your-project-default-rtdb.firebaseio.com`
+Send it to both phones.
 
 **5. Turn sync on — both phones**
 
 Open the app → tap the **☁️ Sync is off** bar → **Set up**.
 - Paste the address in the first box.
-- **First phone:** tap **🎲 Make a code**, then **Turn on sync**. Text her the code.
+- **First phone:** tap **🎲 Make a code**, then **Turn on sync**. Send the other phone the code.
 - **Second phone:** paste the same address and the same code, then **Turn on sync**.
 
 The bar turns green and says "Synced just now". That's it.
