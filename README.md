@@ -1,4 +1,4 @@
-# Blackmoor Repair HQ — install on your phone (about 5 minutes)
+# Repair HQ — install on your phone (about 5 minutes)
 
 📦 Packing (28 rooms, 150 items, box photos) · 🔁 Home Upkeep (45 recurring tasks with timers) · 🔧 Inspection Repairs (49 items)
 

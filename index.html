@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blackmoor Repair HQ — 2252 Blackmoor Park Ln</title>
+<title>Repair HQ</title>
+<meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#10141f">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -321,8 +322,8 @@ button.tier:hover{border-color:var(--dim);transform:translateY(-1px)}
 
 <header class="hero">
   <div class="eyebrow">Home Repair Command Center</div>
-  <h1>🏠 Blackmoor Repair HQ</h1>
-  <div class="addr">2252 Blackmoor Park Ln · Lexington, KY · from the Whalen inspection, 7/13/26</div>
+  <h1>🏠 Repair HQ</h1>
+  <div class="addr">Lexington, KY · from the Whalen inspection, 7/13/26</div>
   <div class="gemwrap">
     <div class="ring">
       <svg width="150" height="150" viewBox="0 0 150 150">
@@ -1218,15 +1219,15 @@ const PACK=[
   ["Handbags: stuff, then bag individually","Stuff with paper to keep shape, cotton dust bag or pillowcase over each."]]}
 ]},
 {z:"Upstairs",icon:"⬆️",color:"var(--sky)",rooms:[
- {id:"arthur",n:"Arthur's Room",icon:"🧸",sup:["Small boxes","Ziplocs","Bubble wrap","Crib hardware bag","Diaper caddy"],items:[
-  ["Pack Arthur's room LAST and unpack it FIRST","A familiar room at the new house is the single best thing for a small kid's sleep and everyone's sanity. Keep it functional as long as possible, then rebuild it before you touch a single other box."],
+ {id:atob("YXJ0aHVy"),n:"Little One's Room",icon:"🧸",sup:["Small boxes","Ziplocs","Bubble wrap","Crib hardware bag","Diaper caddy"],items:[
+  ["Pack the little one's room LAST and unpack it FIRST","A familiar room at the new house is the single best thing for a small kid's sleep and everyone's sanity. Keep it functional as long as possible, then rebuild it before you touch a single other box."],
   ["Set aside a 72-hour baby bag, not a box","Diapers, wipes, formula/food, bottles, 3 outfit changes, meds, thermometer, favorite comfort item, sound machine. Rides in the car with you."],
   ["The lovey/comfort item NEVER gets packed","Attach it to your person. It goes in no box, no bag that gets loaded. This is a hill worth dying on."],
   ["Photograph the crib before disassembly, bag the hardware","Crib bolts are proprietary and irreplaceable at 10pm. Bag, tape to the frame, and photograph each step as you take it apart."],
   ["Keep the sound machine and night light with you","Reproducing the sleep environment on night one is worth more than any other unpacking you could do."],
   ["Sort toys into keep / donate / pack while he can't see","Toy triage in front of a small human is a losing battle. Donate outgrown items now — moving them costs money and space."],
-  ["Label boxes by what's inside AND what age it's for","'ARTHUR - 12-18mo clothes' beats 'Arthur misc' when you're looking for pants at 7am."]]},
- {id:"arthurstor",n:"Arthur's Storage",icon:"📦",sup:["Clear bins","Vacuum bags","Label maker or big Sharpie","Ziplocs"],items:[
+  ["Label boxes by what's inside AND what age it's for","'LITTLE ONE - next size up' beats 'Little one misc' when you're looking for pants at 7am."]]},
+ {id:atob("YXJ0aHVyc3Rvcg=="),n:"Little One's Storage",icon:"📦",sup:["Clear bins","Vacuum bags","Label maker or big Sharpie","Ziplocs"],items:[
   ["Sort by SIZE, then label the size on the outside","Baby gear ages out fast. Bins labeled '18-24mo' and '2T' save you from opening six bins looking for the next size up."],
   ["Vacuum-bag outgrown clothing you're keeping","Compresses enormously and protects from damp basement air at the new house."],
   ["Be honest about what's actually getting used again","Outgrown gear multiplies. If another kid isn't a certain plan, donating now is cheaper than moving and storing it."],
@@ -1385,7 +1386,7 @@ function updateSyncUI(){
       <label>Firebase database URL</label>
       <input class="syncin" id="syncurl" placeholder="https://yourproject-default-rtdb.firebaseio.com" value="${esc(sync.url)}" autocomplete="off" spellcheck="false">
       <label>Shared room code</label>
-      <input class="syncin" id="synccode" placeholder="e.g. blackmoor-7fq2" value="${esc(sync.code)}" autocomplete="off" spellcheck="false">
+      <input class="syncin" id="synccode" placeholder="e.g. house-7fq2" value="${esc(sync.code)}" autocomplete="off" spellcheck="false">
       <div class="syncrow">
         <button class="syncbtn ghost" data-gencode>🎲 Make a code</button>
         <button class="syncbtn" data-syncsave>${sync.on?"Save":"Turn on sync"}</button>
@@ -2075,12 +2076,12 @@ function boxIndexHTML(){
 }
 function renderPack(){
   const main=$("#main");let html="";
-  html+=`<div class="pkintro"><h3>📦 Packing for Blackmoor Park Lane</h3>
+  html+=`<div class="pkintro"><h3>📦 Packing for the new house</h3>
     <p><b>One room at a time.</b> Open a room, work only that room, and don't leave it until the list is clear. Room-hopping is what turns a two-week pack into a six-week pack.</p>
     <p><b>Set a timer before you start — 15 or 20 minutes.</b> When it rings you may stop guilt-free, or reset it if you're rolling. Starting is the hard part; the timer makes starting small.</p>
     <p><b>Pack, don't organize.</b> Dump drawers into labeled bags. Sorting and decluttering while packing is the #1 time sink — you can curate while unpacking, with coffee.</p>
     <p><b>Color-code and label on THREE sides</b> (a color per zone), and mark every box's room. Boxes get stacked; a label only on the top is a label you can't read.</p>
-    <p><b>Keep a "camp kit" that never gets loaded:</b> camp kitchen, camp bathroom, a suitcase each, toolbox, and Arthur's 72-hour bag. You live out of these for the week around the move so nothing critical is ever inside a sealed box.</p></div>`;
+    <p><b>Keep a "camp kit" that never gets loaded:</b> camp kitchen, camp bathroom, a suitcase each, toolbox, and the little one's 72-hour bag. You live out of these for the week around the move so nothing critical is ever inside a sealed box.</p></div>`;
   html+=boxIndexHTML();
   let T=0,D=0;
   PACK.forEach(z=>z.rooms.forEach(r=>{const s=roomStats(r);T+=s.t;D+=s.d;}));
