@@ -323,7 +323,7 @@ button.tier:hover{border-color:var(--dim);transform:translateY(-1px)}
 <header class="hero">
   <div class="eyebrow">Home Repair Command Center</div>
   <h1>🏠 Repair HQ</h1>
-  <div class="addr">Lexington, KY · from the Whalen inspection, 7/13/26</div>
+  <div class="addr">Lexington, KY · from the home inspection</div>
   <div class="gemwrap">
     <div class="ring">
       <svg width="150" height="150" viewBox="0 0 150 150">
@@ -367,7 +367,7 @@ button.tier:hover{border-color:var(--dim);transform:translateY(-1px)}
   <div id="vault"><div class="vault-empty">Nothing banked yet. The first one always feels the best.</div></div>
 </section>
 
-<div class="footer">Built from the Whalen Home Inspections report (7/13/2026). Cost &amp; time figures are ballpark estimates. Contractor names were pulled from well-reviewed Lexington listings (Yelp · Angi · BBB · Expertise, July 2026) — always verify current reviews, licensing &amp; insurance, and get 2–3 quotes for bigger jobs.</div>
+<div class="footer">Built from the home inspection report. Cost &amp; time figures are ballpark estimates. Contractor names were pulled from well-reviewed Lexington listings (Yelp · Angi · BBB · Expertise, July 2026) — always verify current reviews, licensing &amp; insurance, and get 2–3 quotes for bigger jobs.</div>
 <div id="toast"></div>
 
 <script>
@@ -414,7 +414,7 @@ const ITEMS = [
 
 {id:"s2",cat:"safety",code:"Fireplaces",title:"Service both gas fireplaces before first use (basement one is VENTLESS)",loc:"Living room (vented insert) + basement (ventless logs)",diff:"p",time:"1–2 hrs per unit",cost:"~$100–250 per fireplace",quick:false,
  what:"Two gas fireplaces conveyed with the house and neither was tested for safe operation. The living room unit is vented; the basement unit is a VENTLESS log set, which by design releases its combustion products into the room.",
- why:"With gas appliances — and especially a ventless unit — you want a certified tech to check the burner, gas connections, oxygen-depletion sensor, and (for the vented one) the flue before the first fire. With an infant in the house, this is a do-before-winter item. Many people choose not to run ventless units at all in bedrooms/small spaces; a tech can walk you through it honestly.",
+ why:"With gas appliances — and especially a ventless unit — you want a certified tech to check the burner, gas connections, oxygen-depletion sensor, and (for the vented one) the flue before the first fire. This is a do-before-winter item. Many people choose not to run ventless units at all in bedrooms/small spaces; a tech can walk you through it honestly.",
  steps:["Book an NFI-certified gas fireplace service (a chimney company handles both units in one visit).","Ask the seller for any service records and the manuals for both units (add to your closing-questions list).","Confirm the CO detector nearest the basement fireplace is fresh — see the detector item below.","Living room unit: gas shutoff is within arm's reach of the unit (inspector confirmed)."],
  learn:[["How ventless gas logs work + safety tradeoffs",YT("ventless gas logs safety explained")],["Annual gas fireplace service — what they check",YT("gas fireplace annual service what to expect")]],
  pro:"Yes — gas + combustion = certified tech. Barnhill specifically services gas fireplaces.",pros:"chimney"},
@@ -435,14 +435,14 @@ const ITEMS = [
 
 {id:"s5",cat:"safety",code:"11.5.1",title:"Tighten the loose stair handrail",loc:"1st floor stairs",diff:"e",time:"20–30 min",cost:"$0–15",quick:true,
  what:"The main stair railing is loose — the inspector could wiggle it at the newel post and brackets.",
- why:"A handrail is the thing you grab when you're already falling. And in about a year you'll have a tiny person using this staircase as a jungle gym. Highest urgency-to-effort ratio on the list.",
+ why:"A handrail is the thing you grab when you're already falling. And kids treat a staircase like a jungle gym. Highest urgency-to-effort ratio on the list.",
  steps:["Find the loose point: brackets on the wall side, or the newel post at the bottom.","Wall brackets: back out the screws, replace with 3-inch screws that reach the stud behind the drywall. If a hole is stripped, move the bracket 1 inch or fill with wood glue + toothpicks first.","Loose newel post: look underneath/behind for a lag bolt or rail-bolt to tighten; hardware stores sell newel repair kits (~$12) if not.","Test: it should take your full body weight without a wiggle."],
  learn:[["Fixing a loose handrail/newel post",YT("fix loose stair handrail newel post")]],
  pro:"If the newel post itself is cracked or the mounting wood is damaged.",pros:"handy"},
 
 {id:"s6",cat:"safety",code:"5.4.1",title:"Realign the garage door safety sensors",loc:"Garage door tracks, ~6\" off the floor",diff:"e",time:"15 min",cost:"$0",quick:true,
  what:"The garage door doesn't always close — inspector says it's almost certainly the photo-electric safety eyes being knocked out of alignment (very common; a stored bin probably bumped one).",
- why:"Those eyes are what stop the door from closing on a kid, pet, or Bronco bumper. Right now the system is confused rather than broken.",
+ why:"Those eyes are what stop the door from closing on a kid, pet, or bumper. Right now the system is confused rather than broken.",
  steps:["Find the two little sensors near the floor on each side of the door. Each has an LED: one sender, one receiver.","If either LED is blinking or dark, that's your culprit. Wipe both lenses with a cloth.","Loosen the wing nut, gently pivot the sensor until its LED glows steady, retighten.","Test: door should close normally, AND reverse if you wave a broom through the beam while it's closing."],
  learn:[["Garage door sensor alignment in 2 minutes",YT("garage door sensor alignment fix blinking light")]],
  pro:"If the LEDs won't go steady after alignment (wiring issue) — cheap call.",pros:"garage"},
@@ -563,7 +563,7 @@ const ITEMS = [
 
 {id:"b4",cat:"systems",code:"9.5.1–2",title:"Replace the dirty filters + set a recurring reminder",loc:"20×20×1 in the 2nd-floor hallway return · 16×20×1 at the basement air handler",diff:"e",time:"10 min",cost:"~$30–60/yr (buy multipacks)",quick:true,
  what:"Both filters were dirty at inspection. Sizes are already known: 20×20×1 upstairs hallway, 16×20×1 downstairs at the air handler.",
- why:"A clogged filter is the #1 cause of avoidable HVAC strain — exactly what the aging 2016 system doesn't need. Also: baby lungs appreciate clean air.",
+ why:"A clogged filter is the #1 cause of avoidable HVAC strain — exactly what the aging 2016 system doesn't need. Also: lungs appreciate clean air.",
  steps:["Buy multipacks of both sizes (MERV 8–11 is the sweet spot; ultra-high MERV 13+ can choke airflow on older systems).","Swap both today; Sharpie the date on the cardboard edge.","Set a phone reminder: check monthly, replace every 1–3 months (faster during heavy AC season / with pets).","Airflow arrow on the filter frame points TOWARD the unit/duct, away from you."],
  learn:[["Which MERV rating to actually buy",YT("furnace filter MERV rating explained which to buy")]],
  pro:"—",pros:"hvac"},
@@ -641,7 +641,7 @@ const ITEMS = [
 
 {id:"p5",cat:"plumb",code:"10.8.1",title:"Replace the missing sink drain stopper",loc:"Basement spare bathroom sink",diff:"e",time:"10–20 min",cost:"$8–20",quick:true,
  what:"The pop-up stopper is missing from the basement bath sink.",
- why:"Beyond function: an open drain is a wedding-ring-and-baby-sock portal.",
+ why:"Beyond function: an open drain is a lost-ring portal.",
  steps:["Easiest: a universal push-seal/pop-up stopper drops right in ($8–12) — done in 60 seconds.","Proper fix: a pop-up assembly kit ($15–20) replaces the stopper + pivot rod under the sink; two nuts, no soldering.","Test that it holds water and drains when opened."],
  learn:[["Install a pop-up drain stopper assembly",YT("replace sink pop up stopper assembly")]],
  pro:"—",pros:"plumb"},
@@ -1188,7 +1188,7 @@ const PACK=[
   ["Take down wall hooks, mirrors, and photos — patch later","Bag the anchors and screws with each item. Anything glass gets a big X of painters tape across it."],
   ["Keep a MOVING DAY caddy here on the last day","Scissors, tape, Sharpie, box cutter, phone charger, snacks, meds, water. Carry it room to room; hunting for scissors is the #1 momentum killer."]]},
  {id:"gbath",n:"Guest Bathroom",icon:"🚽",sup:["Small boxes","Ziplocs","Plastic wrap","Trash bags"],items:[
-  ["Toss the expired everything","Guest baths are where old medicine and mystery bottles retire. Check dates, dispose properly, do not move them 400 miles."],
+  ["Toss the expired everything","Guest baths are where old medicine and mystery bottles retire. Check dates, dispose properly, do not move them."],
   ["Tape and bag anything liquid","Plastic wrap under the cap, then the lid, then a Ziploc. Liquids in a box that gets tipped will find every single item in that box."],
   ["Pack towels as padding, not as cargo","Guest towels are perfect protective fill for fragile boxes elsewhere. Keep 2 out per person for the transition week."],
   ["Keep a CAMP BATHROOM bag out","Toilet paper, hand soap, one towel and washcloth per person, toothbrush/paste, shower curtain, meds. Rides in your car."]]},
@@ -1239,12 +1239,12 @@ const PACK=[
   ["The lovey/comfort item NEVER gets packed","Attach it to your person. It goes in no box, no bag that gets loaded. This is a hill worth dying on."],
   ["Photograph the crib before disassembly, bag the hardware","Crib bolts are proprietary and irreplaceable at 10pm. Bag, tape to the frame, and photograph each step as you take it apart."],
   ["Keep the sound machine and night light with you","Reproducing the sleep environment on night one is worth more than any other unpacking you could do."],
-  ["Sort toys into keep / donate / pack while he can't see","Toy triage in front of a small human is a losing battle. Donate outgrown items now — moving them costs money and space."],
+  ["Sort toys into keep / donate / pack while nobody small is watching","Toy triage in front of a small human is a losing battle. Donate outgrown items now — moving them costs money and space."],
   ["Label boxes by what's inside AND what age it's for","'LITTLE ONE - next size up' beats 'Little one misc' when you're looking for pants at 7am."]]},
  {id:"littlestor",n:"Little One's Storage",icon:"📦",sup:["Clear bins","Vacuum bags","Label maker or big Sharpie","Ziplocs"],items:[
-  ["Sort by SIZE, then label the size on the outside","Baby gear ages out fast. Bins labeled '18-24mo' and '2T' save you from opening six bins looking for the next size up."],
+  ["Sort by SIZE, then label the size on the outside","Baby gear ages out fast. Bins labeled by size save you from opening six bins looking for the next size up."],
   ["Vacuum-bag outgrown clothing you're keeping","Compresses enormously and protects from damp basement air at the new house."],
-  ["Be honest about what's actually getting used again","Outgrown gear multiplies. If another kid isn't a certain plan, donating now is cheaper than moving and storing it."],
+  ["Be honest about what's actually getting used again","Outgrown gear multiplies. If you won't need it again, donating now is cheaper than moving and storing it."],
   ["Keep gear with all its parts — bag and tape them together","Bouncers, monitors, gates: hardware bagged and taped to the item itself, not in a general hardware box."],
   ["Clear bins beat cardboard for anything stored long-term","You can see the contents without opening, and they survive a basement far better."]]},
  {id:"library",n:"Library Room",icon:"📚",sup:["SMALL book boxes","Packing paper","Stretch wrap","Bookend/shelf hardware bags","Dolly"],items:[
